@@ -1,0 +1,194 @@
+@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+
+* { box-sizing: border-box; }
+
+/* teal desktop background with a faint grid */
+html {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background-color: #3b7a8c;
+    background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* the body becomes the silver plastic case AND the button grid */
+body {
+    width: min(92vw, 320px);
+    margin: 0;
+    padding: 18px 18px 22px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    font-family: Tahoma, Verdana, sans-serif;
+    border-radius: 22px 22px 34px 34px;
+    background: linear-gradient(160deg, #f4f6f8 0%, #c9cfd5 45%, #a9b1b9 100%);
+    border: 1px solid #6c747c;
+    box-shadow:
+        inset 0 2px 0 #fff,
+        inset 0 -3px 6px rgba(0,0,0,.25),
+        0 14px 0 -6px #5d666e,
+        0 24px 30px rgba(0,0,0,.45);
+}
+
+/* brand label above the screen */
+body::before {
+    content: "ESE-CALC 2003";
+    grid-column: 1 / -1;
+    margin: 0 4px 2px;
+    font-size: 12px;
+    font-weight: bold;
+    font-style: italic;
+    color: #3d4650;
+    text-shadow: 0 1px 0 #fff;
+}
+
+/* the LCD screen */
+#input {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 70px;
+    padding: 6px 12px 0;
+    margin-bottom: 8px;
+    text-align: right;
+    font-family: "VT323", "Courier New", monospace;
+    font-size: 3rem;
+    color: #1c2814;
+    text-shadow: 2px 2px 0 rgba(28,40,20,.18);
+    background: linear-gradient(#c3d3a8, #aebf93);
+    border: 3px solid #7f878e;
+    border-radius: 8px;
+    box-shadow: inset 0 4px 8px rgba(0,0,0,.4), 0 1px 0 #fff;
+    outline: none;
+    cursor: default;
+}
+
+/* lets the JS-made buttons sit directly in the body grid */
+#container { display: contents; }
+
+/* all buttons */
+button {
+    height: 52px;
+    font-family: Tahoma, Verdana, sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2f3740;
+    text-shadow: 0 1px 0 rgba(255,255,255,.9);
+    background: linear-gradient(#ffffff 0%, #e4e8ec 48%, #cdd3d9 52%, #e1e5e9 100%);
+    border: 1px solid #7b838b;
+    border-bottom-width: 3px;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 #fff, 0 2px 3px rgba(0,0,0,.25);
+    cursor: pointer;
+}
+
+button:hover { filter: brightness(1.06); }
+
+/* pressed-in effect */
+button:active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.3);
+}
+
+button:focus-visible {
+    outline: 2px dotted #1b3f8a;
+    outline-offset: 2px;
+}
+
+/* operators: orange */
+button[data-value="+"],
+button[data-value="-"],
+button[data-value="*"],
+button[data-value="/"] {
+    color: #fff;
+    text-shadow: 0 -1px 0 rgba(0,0,0,.4);
+    background: linear-gradient(#ffc36b 0%, #ff9d1c 48%, #e8800a 52%, #f59a2a 100%);
+    border-color: #a85a00;
+}
+
+/* clear: red */
+#clear {
+    color: #fff;
+    text-shadow: 0 -1px 0 rgba(0,0,0,.4);
+    background: linear-gradient(#ff8f84 0%, #e8392b 48%, #c42418 52%, #de4034 100%);
+    border-color: #8a1810;
+}
+
+/* equals: blue */
+#button {
+    color: #fff;
+    text-shadow: 0 -1px 0 rgba(0,0,0,.4);
+    background: linear-gradient(#8fc2ff 0%, #2f7de0 48%, #1b5fc0 52%, #3a82e0 100%);
+    border-color: #123f86;
+}
+
+@media (max-width: 600px) {
+    html {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 12px 0;
+    }
+
+    body {
+        width: min(94vw, 360px);
+        padding: clamp(12px, 4vw, 18px);
+        gap: clamp(7px, 2.5vw, 10px);
+    }
+
+    #input {
+        height: clamp(56px, 18vw, 70px);
+        font-size: clamp(2.25rem, 10vw, 3rem);
+    }
+
+    button {
+        height: clamp(44px, 14vw, 52px);
+        font-size: clamp(1rem, 5vw, 1.2rem);
+        touch-action: manipulation;
+    }
+}
+
+@media (max-width: 600px) and (max-height: 700px) {
+    html {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    body {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    #input {
+        height: 54px;
+    }
+
+    button {
+        height: 46px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    html {
+        place-items: start center;
+        padding: 8px 0;
+    }
+
+    body {
+        width: min(70vw, 320px);
+        padding: 10px 14px;
+        gap: 6px;
+    }
+
+    #input {
+        height: 48px;
+        margin-bottom: 4px;
+        font-size: 2.25rem;
+    }
+
+    button {
+        height: 42px;
+    }
+}
