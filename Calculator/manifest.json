@@ -1,7 +1,9 @@
-{"manifest_version":3,
-"version":"1",
-"name":"calculator",
-"action":{
-    "default_popup":"calculator.html"
-}
+{
+  "manifest_version": 3,
+  "version": "1.0",
+  "name": "calculator",
+  "description": "A retro ESE-CALC 2003 calculator popup.",
+  "action": {
+    "default_popup": "calculator.html"
+  }
 }
