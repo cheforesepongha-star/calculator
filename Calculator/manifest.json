@@ -4,6 +4,6 @@
   "name": "calculator",
   "description": "A retro ESE-CALC 2003 calculator popup.",
   "action": {
-    "default_popup": "calculator.html"
+    "default_popup": "index.html"
   }
 }
