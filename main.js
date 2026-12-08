@@ -1,6 +1,5 @@
-function()[D[D [greet()[Dname){}[D""[Dhello and
-	create welcome back"}
-
-
+function eat(){
+	console.log("hello  I just ate yetserday");
+}
 
 Q
